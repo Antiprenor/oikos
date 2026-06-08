@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="sv" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kommuniteten Oikos | Hammarkullen</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk (för brutalistiska rubriker) och Inter (för hög läsbarhet) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            beige: '#F9F6F0',
+                            dark: '#1C1C1C',
+                            accent: '#3E503C', // Dov grön ton för harmonisk känsla
+                            accentHover: '#2A3829'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Brutalistiska designelement */
+        .brutalist-border {
+            border: 3px solid #1C1C1C;
+        }
+        .brutalist-shadow {
+            box-shadow: 4px 4px 0px 0px #1C1C1C;
+            transition: all 0.15s ease-in-out;
+        }
+        .brutalist-shadow:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #1C1C1C;
+        }
+        .brutalist-shadow-static {
+            box-shadow: 4px 4px 0px 0px #1C1C1C;
+        }
+        .lang-active {
+            background-color: #1C1C1C;
+            color: #F9F6F0;
+        }
+    </style>
+</head>
+<body class="bg-brand-beige text-brand-dark font-sans selection:bg-brand-accent selection:text-white min-h-screen flex flex-col">
+
+    <!-- Navigationsbar -->
+    <header class="sticky top-0 z-50 bg-brand-beige/95 backdrop-blur-md border-b-2 border-brand-dark py-4 px-6 md:px-12">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <!-- Logotyp (Brutalistisk stil) -->
+            <a href="#" class="font-display text-2xl font-extrabold tracking-tight uppercase hover:opacity-80 transition-opacity">
+                Oikos
+            </a>
+            
+            <!-- Navigation -->
+            <nav class="hidden md:flex items-center space-x-6 font-display font-medium text-sm uppercase">
+                <a href="#vad" class="hover:underline hover:underline-offset-4" data-i18n="nav-about">Vad</a>
+                <a href="#rytm" class="hover:underline hover:underline-offset-4" data-i18n="nav-rhythm">Rytm</a>
+                <a href="#hur" class="hover:underline hover:underline-offset-4" data-i18n="nav-how">Hur</a>
+                <a href="#regel" class="hover:underline hover:underline-offset-4" data-i18n="nav-rule">Regel</a>
+            </nav>
+
+            <!-- Språkväljare (Svenska / English) -->
+            <div class="flex items-center border-2 border-brand-dark rounded-none overflow-hidden text-xs font-display font-bold uppercase">
+                <button onclick="setLanguage('sv')" id="lang-btn-sv" class="px-3 py-1.5 transition-colors lang-active">SV</button>
+                <button onclick="setLanguage('en')" id="lang-btn-en" class="px-3 py-1.5 transition-colors">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto px-6 md:px-12 py-8 md:py-16 space-y-16 md:space-y-24 w-full">
+        
+        <!-- ================= FOKUSRUTAN (BÖNERYTM & KONTAKT) ================= -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Välkomstintroduktion -->
+            <div class="lg:col-span-5 space-y-4">
+                <!-- NYTT: Stor, minimalistisk rubrik med "Kommuniteten Oikos" och underrubrik "i Hammarkullen" -->
+                <h1 class="font-display text-5xl md:text-7xl font-extrabold leading-none uppercase tracking-tight" data-i18n="hero-title">
+                    Kommuniteten Oikos
+                </h1>
+                <p class="font-display text-2xl md:text-3xl font-bold uppercase tracking-wide text-brand-accent" data-i18n="hero-subtitle">
+                    i Hammarkullen
+                </p>
+                <p class="text-lg text-brand-dark/80 leading-relaxed max-w-md pt-4" data-i18n="hero-intro">
+                    Vi är en närboende gemenskap som aktivt har valt att leva nära varandra för att stötta, inspirera och följa Jesus i vardagen.
+                </p>
+                <div class="pt-4">
+                    <a href="#vad" class="inline-flex items-center justify-center font-display font-bold uppercase text-sm border-2 border-brand-dark bg-white hover:bg-brand-dark hover:text-brand-beige px-6 py-3 transition-colors brutalist-shadow" data-i18n="hero-cta">
+                        Läs mer om oss ↓
+                    </a>
+                </div>
+            </div>
+
+            <!-- Blickfånget: Bönerytm & Kontaktväg (Särskilt markerad) -->
+            <div class="lg:col-span-7 bg-white brutalist-border brutalist-shadow-static p-6 md:p-8 space-y-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-brand-accent text-brand-beige font-display text-xs font-bold uppercase px-4 py-1.5 border-b-2 border-l-2 border-brand-dark">
+                    Aktuellt / Current
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="font-display text-2xl font-bold uppercase tracking-tight" data-i18n="focus-title">
+                        Bönerytm & Veckomässa
+                    </h2>
+                    <p class="text-sm text-brand-dark/70" data-i18n="focus-subtitle">
+                        Under våren 2026 ber vi tidebön gemensamt och firar veckomässa. Varmt välkommen att delta!
+                    </p>
+                </div>
+
+                <!-- Tidsschema -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div class="border-l-4 border-brand-accent pl-4 py-1">
+                        <div class="font-display font-bold text-sm uppercase text-brand-accent" data-i18n="time-tuesday-day">Tisdagar 20:30</div>
+                        <div class="text-lg font-bold font-display" data-i18n="time-tuesday-event">Completorium</div>
+                        <div class="text-xs text-brand-dark/60" data-i18n="time-tuesday-desc">Tidebön i hemmet / online</div>
+                    </div>
+                    
+                    <div class="border-l-4 border-brand-accent pl-4 py-1">
+                        <div class="font-display font-bold text-sm uppercase text-brand-accent" data-i18n="time-thursday-day">Torsdagar 18:00 (Jämna veckor)</div>
+                        <div class="text-lg font-bold font-display" data-i18n="time-thursday-event">Veckomässa</div>
+                        <div class="text-xs text-brand-dark/60" data-i18n="time-thursday-desc">Mariakyrkan (Enkel kvällsmat 17:15)</div>
+                    </div>
+
+                    <div class="border-l-4 border-brand-accent pl-4 py-1 md:col-span-2">
+                        <div class="font-display font-bold text-sm uppercase text-brand-accent" data-i18n="time-sunday-day">Söndagar 20:00</div>
+                        <div class="text-lg font-bold font-display" data-i18n="time-sunday-event">Completorium</div>
+                        <div class="text-xs text-brand-dark/60" data-i18n="time-sunday-desc">Tidebön i hemmet / online</div>
+                    </div>
+                </div>
+
+                <!-- Kontaktbox -->
+                <div class="border-t-2 border-brand-dark/10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-sm uppercase" data-i18n="contact-prompt">Vill du vara med på bönerna?</h3>
+                        <p class="text-xs text-brand-dark/60" data-i18n="contact-sub">Kontakta oss för mer information och länk.</p>
+                        <p class="text-sm font-semibold mt-1">Joel Wanemark</p>
+                    </div>
+                    <button onclick="copyEmailAddress(this)" class="group inline-flex items-center gap-2 self-start sm:self-center bg-brand-dark text-brand-beige px-4 py-2.5 font-display text-xs font-bold uppercase transition-all hover:bg-brand-accent">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                        </svg>
+                        <span class="btn-text">j.wanemark[at]gmail.com</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skilljelinje / Divider -->
+        <hr class="border-t-2 border-brand-dark">
+
+        <!-- ========================================================================== -->
+        <!-- SEKTION 01: VAD ÄR OIKOS (EDITERA TEXT HÄR)                                -->
+        <!-- ========================================================================== -->
+        <section id="vad" class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-4">
+                <div class="sticky top-28 space-y-4">
+                    <span class="font-display font-extrabold text-5xl md:text-7xl opacity-15 block">01</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-extrabold uppercase tracking-tight" data-i18n="sec-vad-title">
+                        Vad är Oikos?
+                    </h2>
+                    <div class="w-12 h-1.5 bg-brand-accent"></div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-8 space-y-6 text-brand-dark/90 leading-relaxed text-base md:text-lg">
+                
+                <!-- ========================================================================== -->
+                <!-- SVENSKA TEXTER: SEKTION 01                                                 -->
+                <!-- ========================================================================== -->
+                <div data-lang="sv" class="space-y-6">
+                    <p class="font-semibold text-xl text-brand-dark">
+                        Oikos kommer från det grekiska ordet <span class="italic font-display font-bold">oy’-kos</span> och betyder hushåll, familj, hus eller liknande. I Nya Testamentet används ordet bland annat om den kristna församlingen. Vi vill betona betydelsen av familj och hushåll.
+                    </p>
+                    <p>
+                        Vi har valt att leva i en kristen gemenskap, en kommunitet. Det innebär att vi aktivt har valt att leva nära varandra, för att att stötta och inspirera varandra att följa Jesus i vardagen. Rent praktiskt är vi utspridda i ett par lägenheter och hus i närheten av varandra. Genom åren har det varit alltifrån större kollektiv till ensamhushåll till villa. Kommuniteten är alltså inte ett stort kollektiv utan en närboende gemenskap.
+                    </p>
+                    <p>
+                        För närvarande är vi drygt tio vuxna och ett gäng barn som är med i Oikos. Vi vill vara med då vi tror att det många gånger är svårt att leva som Jesu lärjunge ensam. Vi behöver varandra. Kommuniteten kan ses som en förtätning av kyrkan med en tydlig överlåtelse åt varandra och den gemensamma längtan. När vi väljer att leva tillsammans under en längre tid tvingas vi också och slipas mot varandra. För många blir en överlåtelse åt en plats och ett sammanhang också en befrielse från allt för splittrad tillvaro.
+                    </p>
+                    <!-- Flyttad hit som avslutning enligt önskemål: -->
+                    <p>
+                        Vi vill verka för att Guds rike ska bli synligt här i Hammarkullen, i våra liv och i våra vardagar. Att leva i kommunitet tror vi är ett, av många, sätt som underlättar för det.
+                    </p>
+
+                    <!-- Oikos vision i en vacker brutalistisk diktformering -->
+                    <blockquote class="bg-white brutalist-border p-6 md:p-10 font-serif italic text-base md:text-lg relative mt-8 text-center max-w-2xl mx-auto space-y-6">
+                        <div class="text-3xl text-brand-accent/30 font-display select-none">✦</div>
+                        
+                        <p class="leading-relaxed text-brand-dark/95">
+                            Vi är en kommunitet i Hammarkullen<br>
+                            som tillsammans vill lära oss att älska och följa Jesus<br>
+                            och inbjuda andra att göra detsamma.
+                        </p>
+                        
+                        <p class="leading-relaxed text-brand-dark/95">
+                            Vi är överlåtna till en gemensam rytm<br>
+                            för bön och mässa, egen tid med Gud och gemenskap.
+                        </p>
+                        
+                        <p class="leading-relaxed text-brand-dark/95">
+                            I bön och handling vill vi verka<br>
+                            för att Guds rike ska växa i våra liv<br>
+                            och i de sammanhang vi rör oss i.
+                        </p>
+                        
+                        <p class="leading-relaxed text-brand-dark/95">
+                            Som en del av Kristi kropp<br>
+                            vill vi leva i enhet med församlingarna i vårt område.
+                        </p>
+                        
+                        <div class="pt-6 border-t border-brand-dark/10 max-w-xs mx-auto">
+                            <span class="block text-xs font-display font-bold uppercase not-italic text-brand-accent tracking-wider">- Oikos vision</span>
+                        </div>
+                    </blockquote>
+                </div>
+                
+                <!-- ========================================================================== -->
+                <!-- ENGELSKA TEXTER: SEKTION 01                                                -->
+                <!-- ========================================================================== -->
+                <div data-lang="en" class="space-y-6 hidden">
+                    <p class="font-semibold text-xl text-brand-dark">
+                        The word Oikos comes from the Greek word <span class="italic font-display font-bold">oy’-kos</span>, which means household, family or house. It was used in the New Testament as a word for the early Christian congregation. We emphasize the closeness of a family and household.
+                    </p>
+                    <p>
+                        We are an intentional community in Hammarkullen in Gothenburg. We all live close to each other in Hammarkullen, but in different ways. Throughout the years we have had collective apartments, villas, and single households. It changes from time to time, but the core remains: to help each other live as followers of Jesus in all parts of life.
+                    </p>
+                    <p>
+                        At this time we are around ten adults and a whole bunch of children who are a part of Oikos. We believe that it is difficult to live as a disciple of Jesus alone. We need one another. The community can be seen as a condensation of the church, with a clear commitment to each other and our shared longing. When we commit to a place and context over time, it also frees us from an overly fragmented life.
+                    </p>
+                    <p>
+                        All members make, each year, a promise to commit to each other, this place and the common rule and rhythm that we have. We want to live in Oikos to make it easier to embody the Kingdom of God in everyday life.
+                    </p>
+
+                    <!-- Vision quote in English to match Swedish structure -->
+                    <blockquote class="bg-white brutalist-border p-6 md:p-10 font-serif italic text-base md:text-lg relative mt-8 text-center max-w-2xl mx-auto space-y-6">
+                        <div class="text-3xl text-brand-accent/30 font-display select-none">✦</div>
+                        
+                        <p class="leading-relaxed text-brand-dark/95">
+                            We are an intentional community in Hammarkullen<br>
+                            that strives to learn how to love and follow Jesus together,<br>
+                            and to invite others to do the same.
+                        </p>
+                        
+                        <p class="leading-relaxed text-brand-dark/95">
+                            We are committed to a common rhythm<br>
+                            of prayer, eucharist, fellowship and time alone with God.
+                        </p>
+                        
+                        <p class="leading-relaxed text-brand-dark/95">
+                            In prayer and action we want to work<br>
+                            for the Kingdom of God to grow in our lives<br>
+                            and in the communities we are connected with.
+                        </p>
+                        
+                        <p class="leading-relaxed text-brand-dark/95">
+                            As a part of the body of Christ<br>
+                            we also want to live in unity with the congregations in our neighborhood.
+                        </p>
+                        
+                        <div class="pt-6 border-t border-brand-dark/10 max-w-xs mx-auto">
+                            <span class="block text-xs font-display font-bold uppercase not-italic text-brand-accent tracking-wider">- The Oikos Vision</span>
+                        </div>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skilljelinje / Divider -->
+        <hr class="border-t-2 border-brand-dark/15">
+
+        <!-- ========================================================================== -->
+        <!-- SEKTION 02: RYTM (EDITERA TEXT HÄR)                                       -->
+        <!-- ========================================================================== -->
+        <section id="rytm" class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-4">
+                <div class="sticky top-28 space-y-4">
+                    <span class="font-display font-extrabold text-5xl md:text-7xl opacity-15 block">02</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-extrabold uppercase tracking-tight" data-i18n="sec-rytm-title">
+                        Vadå Rytm?
+                    </h2>
+                    <div class="w-12 h-1.5 bg-brand-accent"></div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-8 space-y-6 text-brand-dark/90 leading-relaxed text-base md:text-lg">
+                <!-- ========================================================================== -->
+                <!-- SVENSKA TEXTER: SEKTION 02                                                 -->
+                <!-- ========================================================================== -->
+                <div data-lang="sv" class="space-y-6">
+                    <p class="text-xl font-medium">
+                        Medlemmar i Oikos har överlåtit sig till a gemensam rytm för att tillsammans göra det enklare att leva det liv vi längtar efter. Vi tror att det är gott att få formas av och tränas genom det vi regelbundet gör.
+                    </p>
+                    <p>
+                        Att vi har en gemensam rytm hjälper oss också att bära rytmen tillsammans. Pulsen i rytmen fortsätter så att säga, oavsett om några individer inte orkar eller kan delta varje gång.
+                    </p>
+                    <blockquote class="bg-white brutalist-border p-6 font-serif italic text-base relative">
+                        <span class="absolute -top-4 -left-2 text-6xl text-brand-accent/25 font-display select-none">“</span>
+                        De deltog troget i apostlarnas undervisning och den inbördes hjälpen, i brödbrytandet och bönerna [...] De höll samman och möttes varje dag troget i templet, och i hemmen bröt de brödet och höll måltid med varandra med jublande, uppriktig glädje.
+                        <span class="block mt-2 text-xs font-display font-bold uppercase not-italic text-brand-accent">— Apostlagärningarna 2:42,46</span>
+                    </blockquote>
+                </div>
+                
+                <!-- ========================================================================== -->
+                <!-- ENGELSKA TEXTER: SEKTION 02                                                -->
+                <!-- ========================================================================== -->
+                <div data-lang="en" class="space-y-6 hidden">
+                    <p class="text-xl font-medium">
+                        We have committed ourselves to a common rhythm of life that includes a daily, weekly, monthly, and yearly rhythm. We hope, in that way, to make it easier to live the life we are longing for.
+                    </p>
+                    <p>
+                        We believe that it is good to be trained and formed by the habits we practice regularly. Having a common rhythm helps us to carry it together; the pulse continues regardless of how many of us can join at any given moment.
+                    </p>
+                    <p>
+                        Each week we worship with the local parish, and pray the liturgy of the hours in our homes.
+                    </p>
+                    <blockquote class="bg-white brutalist-border p-6 font-serif italic text-base relative">
+                        <span class="absolute -top-4 -left-2 text-6xl text-brand-accent/25 font-display select-none">“</span>
+                        They devoted themselves to the apostles' teaching and to fellowship, to the breaking of bread and to prayer [...] Every day they continued to meet together in the temple courts. They broke bread in their homes and ate together with glad and sincere hearts.
+                        <span class="block mt-2 text-xs font-display font-bold uppercase not-italic text-brand-accent">— Acts 2:42,46</span>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skilljelinje / Divider -->
+        <hr class="border-t-2 border-brand-dark/15">
+
+        <!-- ========================================================================== -->
+        <!-- SEKTION 03: HUR (EDITERA TEXT HÄR)                                        -->
+        <!-- ========================================================================== -->
+        <section id="hur" class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-4">
+                <div class="sticky top-28 space-y-4">
+                    <span class="font-display font-extrabold text-5xl md:text-7xl opacity-15 block">03</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-extrabold uppercase tracking-tight" data-i18n="sec-hur-title">
+                        Hur fungerar det?
+                    </h2>
+                    <div class="w-12 h-1.5 bg-brand-accent"></div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-8 space-y-6 text-brand-dark/90 leading-relaxed text-base md:text-lg">
+                <!-- ========================================================================== -->
+                <!-- SVENSKA TEXTER: SEKTION 03                                                 -->
+                <!-- ========================================================================== -->
+                <div data-lang="sv" class="space-y-6">
+                    <p>
+                        Kommuniteten har en tydlig överlåtelse, ett tydligt medlemskap. Den som väljer att överlåta sig, gör det med viljan att ta ansvar för Oikos liv och på samma sätt också bli lyft av de andra medlemmarna. Det är medlemmarna som tar ansvar för det praktiska i Oikos samt har beslutanderätt på våra beslutsmöten.
+                    </p>
+                    <p>
+                        Innan någon blir medlem fullt ut får hen överlåta sig till ett år som novis. Novisen är som vilken annan medlem som helst, förutom beslutanderätt under beslutsmöten. Det året är framförallt ett år av utforskande – är Oikos något för mig? När året har gått säger novisen sitt ja till kommuniteten och kommuniteten säger sitt ja till novisen, förutsatt att hen vill fortsätta att vara en del av Oikos.
+                    </p>
+                    <p>
+                        För oss i Oikos är alla vänner runtomkring mycket viktiga. Det finns många som ofta och regelbundet kommer på mässor, böner och andra arrangemang. Men det finns också många som kommer och hälsar på enstaka gånger, kanske bara för att nosa lite på vad vi gör, eller behöver en säng för en natt. Vilket som, alla är välkomna och alla är viktiga för oss.
+                    </p>
+                    <p>
+                        En del av medlemmarna är även med i andra församlingar, andra ser Oikos som sin församling. Vi vill dock inte konkurrera med övriga församlingar i området och firar därför inte någon egen gudstjänst. Däremot deltar vi ofta i veckomässan eller söndagsgudstjänsten i Mariakyrkan.
+                    </p>
+                    <p>
+                        Medlemmarna i Oikos kommer från olika traditioner och samfund, vilket berikar oss stort. Dock ser vi det som en fördel att vara anslutna till en kyrka, ett sammanhang, för att få rötter och att stå i en tradition. Kommuniteten Oikos är sedan start ansluten till <strong class="font-display">EFS</strong>, en inomkyrklig rörelse i Svenska Kyrkan. Genom denna anslutning är vi också en del av den världsvida kyrkan. Det är lätt att tappa bort sig utan rötter, att tro att vi uppfunnit något helt nytt och eget. Därför är det gott att EFS kan hjälpa oss att hålla fokus och vara någon som vi står ansvariga inför.
+                    </p>
+                </div>
+                
+                <!-- ========================================================================== -->
+                <!-- ENGELSKA TEXTER: SEKTION 03                                                -->
+                <!-- ========================================================================== -->
+                <div data-lang="en" class="space-y-6 hidden">
+                    <p>
+                        Our community requires a clear commitment and membership. Those who choose to commit do so with the intention of taking responsibility for the life of Oikos, and likewise being supported by the other members. It is the members who manage the practical details of Oikos and hold voting rights during our community meetings.
+                    </p>
+                    <p>
+                        Before becoming a full member, one commits to a year as a novice. A novice enjoys all aspects of community life, except for voting rights in decision meetings. This year is primarily a time of exploration – is Oikos for me? When the year ends, the novice gives their "yes" to the community, and the community responds with theirs, provided everyone wishes to proceed.
+                    </p>
+                    <p>
+                        For us, all our friends in the wider circle are deeply important. Many regularly attend masses, prayers, and other activities. Others visit only occasionally, perhaps just to see what we are doing, or because they need a bed for a night. Whichever it is, everyone is welcome.
+                    </p>
+                    <p>
+                        Some of our members belong to other local parishes, while others consider Oikos their primary church family. We do not wish to compete with neighborhood congregations and therefore do not host our own Sunday services. Instead, we regularly participate in weekday masses or Sunday services at Mariakyrkan.
+                    </p>
+                    <p>
+                        The members of Oikos come from various traditions and denominations, which enriches us greatly. However, we see the benefit of being connected to a historic church structure for root-building. Oikos is affiliated with <strong class="font-display">EFS</strong>, an evangelical movement within the Church of Sweden, linking us to the global body of Christ. It is easy to lose oneself without roots, or to think we invented something entirely new. Therefore, it is good that EFS can help us maintain focus and remain accountable.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skilljelinje / Divider -->
+        <hr class="border-t-2 border-brand-dark/15">
+
+        <!-- ========================================================================== -->
+        <!-- SEKTION 04: REGEL (EDITERA TEXT HÄR)                                       -->
+        <!-- ========================================================================== -->
+        <section id="regel" class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-4">
+                <div class="sticky top-28 space-y-4">
+                    <span class="font-display font-extrabold text-5xl md:text-7xl opacity-15 block">04</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-extrabold uppercase tracking-tight" data-i18n="sec-regel-title">
+                        Vad innebär Regeln?
+                    </h2>
+                    <div class="w-12 h-1.5 bg-brand-accent"></div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-8 space-y-6 text-brand-dark/90 leading-relaxed text-base md:text-lg">
+                <!-- Metafor och andlig förankring -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white brutalist-border p-6 md:p-8">
+                    <div class="space-y-3">
+                        <h3 class="font-display font-bold uppercase text-lg text-brand-accent" data-i18n="regel-house-title">Bärande reglar</h3>
+                        <p class="text-sm leading-relaxed" data-i18n="regel-house-desc">
+                            Ordet regel är samma ord i singular som används för reglar som bär upp väggar och tak i hus. De finns där för att stötta upp och hjälpa huset att inte falla när det blåser. Vi är inte till för regeln, regeln är till för oss.
+                        </p>
+                    </div>
+                    <div class="space-y-3 border-t-2 md:border-t-0 md:border-l-2 border-brand-dark/10 pt-4 md:pt-0 md:pl-6">
+                        <span class="text-xs font-display font-bold uppercase text-brand-accent" data-i18n="bible-quote-title">Kolosserbrevet 3:9-10</span>
+                        <p class="text-sm italic font-serif leading-relaxed" data-i18n="bible-quote-text">
+                            Ni har klätt av er den gamla människan och hennes vanor och klätt er i den nya, som förnyas till verklig kunskap och blir en bild av sin skapare.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ========================================================================== -->
+                <!-- SVENSKA TEXTER: SEKTION 04                                                 -->
+                <!-- ========================================================================== -->
+                <div data-lang="sv" class="space-y-6 pt-4">
+                    <p>
+                        Medlemmarna i Oikos är överlåtna till en regel. Den kan jämföras med den sortens regler som olika klosterordnar lever efter och är en hjälp för en gemensam väg mot vår längtan; ett liv i och med Jesus. På det sättet är vi förankrade i en längre tradition genom kyrkan.
+                    </p>
+                    <p>
+                        Regeln innehåller både praktisk hjälp, ett visst mått av gemensam teologi, strukturen för Oikos gemensamma liv och den konsensusordning vi använder oss av vid beslut.
+                    </p>
+                    
+                    <!-- De tre ledorden -->
+                    <div class="space-y-4 pt-4">
+                        <h4 class="font-display font-bold uppercase text-xl text-brand-dark">Våra tre ledord</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="border-2 border-brand-dark p-4 bg-white">
+                                <h5 class="font-display font-bold uppercase text-brand-accent text-lg">Gästfrihet</h5>
+                                <p class="text-sm mt-1 text-brand-dark/80">Att välkomna främlingar och vänner med öppna dörrar och hjärtan.</p>
+                            </div>
+                            <div class="border-2 border-brand-dark p-4 bg-white">
+                                <h5 class="font-display font-bold uppercase text-brand-accent text-lg">Ickevåld</h5>
+                                <p class="text-sm mt-1 text-brand-dark/80">Att aktivt söka fred, försoning och konfliktlösning i Jesu anda.</p>
+                            </div>
+                            <div class="border-2 border-brand-dark p-4 bg-white">
+                                <h5 class="font-display font-bold uppercase text-brand-accent text-lg">Delande</h5>
+                                <p class="text-sm mt-1 text-brand-dark/80">Att dela liv, resurser, hem och gemenskap med varandra.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="pt-4">
+                        Dessa ledord är riktningar, en hjälp – precis som regeln, mot det liv som vi vill leva tillsammans. Alla i Oikos övar och uttrycker inte t.ex. ickevåld på samma sätt, men alla som överlåter sig behöver vara överens om att ha ledorden som en strävan. Träningen i dessa kan alltså se olika ut från person till person men de ger ett visst fokus.
+                    </p>
+                    <p>
+                        Något ytterligare som vi i Oikos lägger stor vikt vid är konflikthantering, som en del i att försöka leva ut Jesus fredsrike. Vi vill öva oss i och uppmuntra varandra till detta både inom kommuniteten och i relationer utanför.
+                    </p>
+                    <p class="font-semibold">
+                        Om du är intresserad att ta del av Oikos regel så är du välkommen att höra av dig till oss!
+                    </p>
+                </div>
+                
+                <!-- ========================================================================== -->
+                <!-- ENGELSKA TEXTER: SEKTION 04                                                -->
+                <!-- ========================================================================== -->
+                <div data-lang="en" class="space-y-6 hidden pt-4">
+                    <p>
+                        The members of Oikos are committed to a common rule. It can be compared to the kind of rule found in monasteries, helping us on our journey toward our deepest longing: a life in and with Christ.
+                    </p>
+                    <p>
+                        The rule includes practical guidance, shared theological values, the structure for our life together, and the consensus order we utilize when making decisions.
+                    </p>
+
+                    <!-- Core Lead Words (English) -->
+                    <div class="space-y-4 pt-4">
+                        <h4 class="font-display font-bold uppercase text-xl text-brand-dark">Our Three Core Words</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="border-2 border-brand-dark p-4 bg-white">
+                                <h5 class="font-display font-bold uppercase text-brand-accent text-lg">Hospitality</h5>
+                                <p class="text-sm mt-1 text-brand-dark/80">To welcome strangers and friends alike with open doors and open hearts.</p>
+                            </div>
+                            <div class="border-2 border-brand-dark p-4 bg-white">
+                                <h5 class="font-display font-bold uppercase text-brand-accent text-lg">Nonviolence</h5>
+                                <p class="text-sm mt-1 text-brand-dark/80">To actively pursue peace, reconciliation, and peacebuilding in the spirit of Jesus.</p>
+                            </div>
+                            <div class="border-2 border-brand-dark p-4 bg-white">
+                                <h5 class="font-display font-bold uppercase text-brand-accent text-lg">Sharing</h5>
+                                <p class="text-sm mt-1 text-brand-dark/80">To share our lives, resources, homes, and fellowship with one another.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="pt-4">
+                        These lead words point out directions on the path of life that we all want to take small steps on. They are not fixed things to learn, but give us a certain focus in our training.
+                    </p>
+                    <p>
+                        We also emphasize conflict resolution as a practical way to live out Christ’s kingdom of peace. We strive to practice this and encourage one another both inside the community and in relationships outside.
+                    </p>
+                    <p class="font-semibold">
+                        If you are interested in reading the complete Rule of Oikos, feel free to contact us!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-brand-beige border-t-4 border-brand-dark py-12 px-6 mt-16">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left space-y-1.5">
+                <h3 class="font-display text-xl font-black uppercase tracking-wider">Kommuniteten Oikos</h3>
+                <p class="text-xs text-brand-beige/60" data-i18n="footer-loc">Hammarkullen, Göteborg • Anslutna till EFS</p>
+            </div>
+            
+            <div class="flex space-x-6 text-xs font-display uppercase tracking-widest text-brand-beige/80">
+                <a href="#vad" class="hover:text-white transition-colors" data-i18n="nav-about">Vad</a>
+                <a href="#rytm" class="hover:text-white transition-colors" data-i18n="nav-rhythm">Rytm</a>
+                <a href="#hur" class="hover:text-white transition-colors" data-i18n="nav-how">Hur</a>
+                <a href="#regel" class="hover:text-white transition-colors" data-i18n="nav-rule">Regel</a>
+            </div>
+
+            <div class="text-xs text-brand-beige/40">
+                &copy; 2026 Kommuniteten Oikos.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript för interaktioner & översättningar -->
+    <script>
+        // Översättningsobjekt för de statiska interaktiva elementen
+        const translations = {
+            sv: {
+                "nav-about": "Vad",
+                "nav-rhythm": "Rytm",
+                "nav-how": "Hur",
+                "nav-rule": "Regel",
+                "hero-title": "Kommuniteten Oikos",
+                "hero-subtitle": "i Hammarkullen",
+                "hero-intro": "Vi är en närboende gemenskap som aktivt har valt att leva nära varandra för att stötta, inspirera och följa Jesus i vardagen.",
+                "hero-cta": "Läs mer om oss ↓",
+                "focus-title": "Bönerytm & Veckomässa",
+                "focus-subtitle": "Under våren 2026 ber vi tidebön gemensamt och firar veckomässa. Varmt välkommen att delta!",
+                "time-tuesday-day": "Tisdagar 20:30",
+                "time-tuesday-event": "Completorium",
+                "time-tuesday-desc": "Tidebön i hemmet / online",
+                "time-thursday-day": "Torsdagar 18:00 (Jämna veckor)",
+                "time-thursday-event": "Veckomässa",
+                "time-thursday-desc": "Mariakyrkan (Enkel kvällsmat 17:15)",
+                "time-sunday-day": "Söndagar 20:00",
+                "time-sunday-event": "Completorium",
+                "time-sunday-desc": "Tidebön i hemmet / online",
+                "contact-prompt": "Vill du vara med på bönerna?",
+                "contact-sub": "Kontakta oss för mer information och länk.",
+                "sec-vad-title": "Vad är Oikos?",
+                "sec-rytm-title": "Vadå Rytm?",
+                "sec-hur-title": "Hur fungerar det?",
+                "sec-regel-title": "Vad innebär Regeln?",
+                "regel-house-title": "Bärande reglar",
+                "regel-house-desc": "Ordet regel är samma ord i singular som används för reglar som bär upp väggar och tak i hus. De finns där för att stötta upp och hjälpa huset att inte falla när det blåser. Vi är inte till för regeln, regeln är till för oss.",
+                "bible-quote-title": "Kolosserbrevet 3:9-10",
+                "bible-quote-text": "Ni har klätt av er den gamla människan och hennes vanor och klätt er i den nya, som förnyas till verklig kunskap och blir en bild av sin skapare.",
+                "footer-loc": "Hammarkullen, Göteborg • Anslutna till EFS"
+            },
+            en: {
+                "nav-about": "About",
+                "nav-rhythm": "Rhythm",
+                "nav-how": "How",
+                "nav-rule": "Rule",
+                "hero-title": "The Oikos Community",
+                "hero-subtitle": "in Hammarkullen",
+                "hero-intro": "We are a neighborhood-based intentional community striving to support, inspire, and follow Jesus together in our everyday lives.",
+                "hero-cta": "Learn more about us ↓",
+                "focus-title": "Prayer Rhythm & Mass",
+                "focus-subtitle": "During spring 2026, we pray the liturgy of the hours and celebrate a weekly mass. You are warmly welcome to join us!",
+                "time-tuesday-day": "Tuesdays 20:30",
+                "time-tuesday-event": "Completorium",
+                "time-tuesday-desc": "Liturgy of the hours (at home / online)",
+                "time-thursday-day": "Thursdays 18:00 (Even weeks)",
+                "time-thursday-event": "Weekly Mass",
+                "time-thursday-desc": "Mariakyrkan (Simple supper served at 17:15)",
+                "time-sunday-day": "Sundays 20:00",
+                "time-sunday-event": "Completorium",
+                "time-sunday-desc": "Liturgy of the hours (at home / online)",
+                "contact-prompt": "Want to join our prayers?",
+                "contact-sub": "Get in touch for details and online link.",
+                "sec-vad-title": "What is Oikos?",
+                "sec-rytm-title": "Why Rhythm?",
+                "sec-hur-title": "How does it work?",
+                "sec-regel-title": "The Rule of Oikos",
+                "regel-house-title": "Supporting beams",
+                "regel-house-desc": "The word for 'rule' in Swedish ('regel') also means a construction beam. They exist to support the structure and help it stand when the winds blow. We are not made for the rule; the rule is made for us.",
+                "bible-quote-title": "Colossians 3:9-10",
+                "bible-quote-text": "You have taken off your old self with its practices and have put on the new self, which is being renewed in knowledge in the image of its Creator.",
+                "footer-loc": "Hammarkullen, Gothenburg • Affiliated with EFS"
+            }
+        };
+
+        let currentLang = 'sv';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Uppdatera knappars aktiva klasser
+            document.getElementById('lang-btn-sv').classList.toggle('lang-active', lang === 'sv');
+            document.getElementById('lang-btn-en').classList.toggle('lang-active', lang === 'en');
+            
+            // Byt synlighet på alla elements block baserat på språk
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                if (el.getAttribute('data-lang') === lang) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            // Ersätt texter med data-i18n attribut
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        // Funktion för att kopiera e-postadressen säkert
+        function copyEmailAddress(button) {
+            const email = "j.wanemark@gmail.com";
+            
+            // Skapa ett temporärt element för att utföra kopieringen
+            const tempInput = document.createElement("input");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand("copy");
+                const btnText = button.querySelector('.btn-text');
+                const originalText = btnText.textContent;
+                
+                // Visuell feedback i knappen
+                btnText.textContent = currentLang === 'sv' ? 'Kopierad!' : 'Copied!';
+                button.classList.add('bg-brand-accent');
+                
+                setTimeout(() => {
+                    btnText.textContent = originalText;
+                    button.classList.remove('bg-brand-accent');
+                }, 2000);
+            } catch (err) {
+                console.error("Kunde inte kopiera e-postadressen.", err);
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+    </script>
+</body>
+</html>
